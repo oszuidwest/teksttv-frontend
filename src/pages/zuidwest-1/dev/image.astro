@@ -10,10 +10,14 @@ import { Ticker } from '../../../components/zuidwest/Ticker'
     <Frame client:only="react" theme="baronie">
       <ImageSlide
         client:only="react"
+        theme="baronie"
         content={{
           type: 'image',
           duration: 10000,
           url: 'https://picsum.photos/1920/1080',
+          caption:
+            'Stadsbeiaardier Paul Maassen mag ook in de toekomst de toren beklimmen om het carillon te bespelen',
+          attribution: 'BredaNu',
         }}
       >
         <Ticker

@@ -11,7 +11,7 @@ function makeKit(theme: ThemeName): SlideKit {
   return {
     slides: {
       text: (p) => <TextSlide {...p} theme={theme} />,
-      image: ImageSlide,
+      image: (p) => <ImageSlide {...p} theme={theme} />,
       weather: (p) => <WeatherSlide {...p} theme={theme} />,
       iframe: IframeSlide,
     },
