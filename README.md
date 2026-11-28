@@ -22,8 +22,10 @@ This application is intentionally designed as a "dumb playout" system. It simply
 
 The app supports multiple channels with different visual themes:
 
-- **Het Markiezaat** (`/zuidwest-1/`) — ZuidWest theme, blue
-- **De Heerlijkheid** (`/zuidwest-2/`) — ZuidWest theme, red
+- **ZuidWest TV1** (`/zuidwest-1/`) — ZuidWest theme, green, current logo
+- **ZuidWest TV2** (`/zuidwest-2/`) — ZuidWest theme, blue, current logo
+- **Het Markiezaat** (`/markiezaat/`) — ZuidWest theme, blue; plays the TV1 feed
+- **De Heerlijkheid** (`/heerlijkheid/`) — ZuidWest theme, red; plays the TV2 feed
 - **De Baronie** (`/baronie/`) — ZuidWest theme, green; plays the BredaNu feed
 - **Rucphen RTV** (`/rucphen/`) — custom theme
 - **BredaNu** (`/bredanu/`) — yellow theme

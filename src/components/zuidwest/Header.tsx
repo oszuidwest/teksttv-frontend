@@ -18,7 +18,7 @@ export function Header({ theme }: { theme: ThemeName }) {
   return (
     <div className="font-nunito absolute top-0 right-0 left-0 z-30">
       <img
-        src={`/logos/${theme}.svg`}
+        src={c.logo}
         alt=""
         className="absolute top-0 left-0 h-[160px] w-[1920px]"
       />
