@@ -59,7 +59,7 @@ In development mode (`bun run dev`), navigation is always enabled. In production
 
 ### Next Slide From a Playout
 
-A playout that switches to the page mid-rotation can make it start a slide from the beginning: dispatch a `teksttv:next` event on `window`, for example with `window.dispatchEvent(new Event('teksttv:next'))` from the browser source that renders the page. The page moves to the next slide straight away, without the transition, and that slide gets its full duration. Pages nobody sends the event to behave as before.
+A playout that switches to the page mid-rotation can dispatch a `teksttv:next` event on `window`, for example with `window.dispatchEvent(new Event('teksttv:next'))` from the browser source. The page then moves to the next slide straight away, without the transition, and gives it its full duration.
 
 ### Feed Override
 
