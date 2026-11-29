@@ -25,6 +25,8 @@ function makeKit(theme: ThemeName): SlideKit {
 // Module-scope kits keep component identities stable for app and preview.
 export const zuidwestKits: Record<ThemeName, SlideKit> = {
   baronie: makeKit('baronie'),
+  heerlijkheid: makeKit('heerlijkheid'),
+  markiezaat: makeKit('markiezaat'),
   tv1: makeKit('tv1'),
   tv2: makeKit('tv2'),
 }
