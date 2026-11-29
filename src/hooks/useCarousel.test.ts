@@ -157,3 +157,56 @@ describe('carousel reducer initial retry behavior', () => {
     expect(loadedState.tickerItems).toEqual([ticker])
   })
 })
+
+describe('carousel reducer SKIP', () => {
+  test('moves to the next slide and counts the skip', () => {
+    const loaded = carouselReducer(initialCarouselState, {
+      type: 'LOAD_INITIAL',
+      slides: [slide, { ...slide, title: 'Second' }],
+      ticker: [ticker, { message: 'Second' }],
+    })
+
+    const skipped = carouselReducer(loaded, { type: 'SKIP' })
+
+    expect(skipped.currentSlide).toBe(1)
+    expect(skipped.tickerIndex).toBe(1)
+    expect(skipped.skips).toBe(1)
+  })
+
+  test('counts a skip with one slide, so the timer restarts', () => {
+    const loaded = carouselReducer(initialCarouselState, {
+      type: 'LOAD_INITIAL',
+      slides: [slide],
+      ticker: [],
+    })
+
+    const skipped = carouselReducer(loaded, { type: 'SKIP' })
+
+    expect(skipped.currentSlide).toBe(0)
+    expect(skipped.skips).toBe(1)
+  })
+
+  test('swaps in a waiting playlist at the wrap, as a tick does', () => {
+    const loaded = carouselReducer(initialCarouselState, {
+      type: 'LOAD_INITIAL',
+      slides: [slide],
+      ticker: [],
+    })
+    const waiting = carouselReducer(loaded, {
+      type: 'LOAD_NEXT',
+      slides: [{ ...slide, title: 'New' }],
+      ticker: [],
+    })
+
+    const skipped = carouselReducer(waiting, { type: 'SKIP' })
+
+    expect(skipped.slides[0]).toMatchObject({ title: 'New' })
+    expect(skipped.nextSlides).toEqual([])
+  })
+
+  test('does nothing without slides', () => {
+    expect(carouselReducer(initialCarouselState, { type: 'SKIP' })).toBe(
+      initialCarouselState,
+    )
+  })
+})

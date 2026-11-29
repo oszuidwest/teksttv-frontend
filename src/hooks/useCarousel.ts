@@ -32,6 +32,8 @@ export interface CarouselState {
   iframeUrls: string[]
   paused: boolean
   error: string | null
+  /** Counts skips from outside, so the slide timer restarts on each one. */
+  skips: number
 }
 
 export type CarouselAction =
@@ -46,6 +48,7 @@ export type CarouselAction =
       ticker: TickerItem[]
     }
   | { type: 'TICK' }
+  | { type: 'SKIP' }
   | { type: 'NAV_PREV' }
   | { type: 'NAV_NEXT' }
   | { type: 'TOGGLE_PAUSE' }
@@ -61,6 +64,7 @@ export const initialCarouselState: CarouselState = {
   iframeUrls: [],
   paused: false,
   error: null,
+  skips: 0,
 }
 
 /**
@@ -203,6 +207,16 @@ export function carouselReducer(
         tickerItems,
         nextTickerItems,
         tickerIndex,
+      }
+    }
+
+    case 'SKIP': {
+      // A tick on request: the next slide (and ticker item) now, with a
+      // fresh timer even when the playlist has only one slide.
+      if (state.slides.length === 0) return state
+      return {
+        ...carouselReducer(state, { type: 'TICK' }),
+        skips: state.skips + 1,
       }
     }
 
@@ -399,6 +413,17 @@ export function useCarousel({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
+  // A playout that switches to this page mid-rotation can send
+  // `teksttv:next` (a window event) at the switch, so viewers get a slide
+  // from its start instead of one about to change. Nothing changes for a
+  // page nobody sends it to.
+  useEffect(() => {
+    const handleNext = () => dispatch({ type: 'SKIP' })
+    window.addEventListener('teksttv:next', handleNext)
+    return () => window.removeEventListener('teksttv:next', handleNext)
+  }, [])
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: state.skips restarts the timer after a skip that keeps the same slide.
   useEffect(() => {
     if (state.slides.length === 0) return
     if (state.paused) return
@@ -416,7 +441,7 @@ export function useCarousel({
     }, currentDuration)
 
     return () => clearInterval(timer)
-  }, [state.slides, state.currentSlide, state.paused])
+  }, [state.slides, state.currentSlide, state.paused, state.skips])
 
   // Derived, not stored: everything the current and pending slide sets need.
   const imagesToPreload = [
