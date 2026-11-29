@@ -95,6 +95,22 @@ Two GitHub Actions workflows handle automation:
 
 The Release workflow only creates a new release if the version in `package.json` differs from the latest Git tag. Pre-release versions (containing `alpha`, `beta`, or `rc`) are marked accordingly.
 
+### Deployment
+
+The site is a static Cloudflare Worker. [`wrangler.jsonc`](wrangler.jsonc) serves the `dist/` folder as static assets, with no Worker script. Workers Builds in the Cloudflare dashboard needs these settings:
+
+| Setting           | Value                   |
+| ----------------- | ----------------------- |
+| Build command     | `bun run build`         |
+| Deploy command    | `bunx wrangler deploy`  |
+| Production branch | `main`                  |
+| Preview builds    | On, for all branches    |
+| Preview command   | `bunx wrangler preview` |
+
+Run `bun run build && bunx wrangler dev` to try the production setup locally. [`public/_headers`](public/_headers) sets the response headers that Cloudflare Pages used to add by default.
+
+Paths that don't exist return a 404 on purpose, so a mistyped playout URL fails visibly. Pages used to serve the station picker for those.
+
 ## Slide Types
 
 All slides are 1920x1080 pixels. Each slide has a `duration` (in milliseconds) that determines how long it is displayed.
