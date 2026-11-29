@@ -20,6 +20,7 @@
   --font-inter: "Inter", sans-serif;
   --color-bredanu-gray: #3c3c3a;
   --color-bredanu-yellow: #fcd800;
+  --text-shadow-brand: 3px 3px 1px black;
 }
 
 .sidebar {
@@ -27,8 +28,4 @@
 }
 .prose p + p {
   margin-top: 1em;
-}
-
-.text-shadow {
-  text-shadow: 3px 3px 1px black;
 }
