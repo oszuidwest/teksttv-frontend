@@ -28,7 +28,7 @@ export function ImageSlide({
           )}
           {attribution && (
             <span
-              className="ml-auto shrink-0 rounded-full px-[18px] py-[8px] text-[24px] leading-[28px] font-extrabold"
+              className="ml-auto max-w-[600px] shrink-0 truncate rounded-full px-[18px] py-[8px] text-[24px] leading-[28px] font-extrabold"
               style={{ backgroundColor: c.accent, color: c.accentDark }}
             >
               Foto: {attribution}
