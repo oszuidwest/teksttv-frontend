@@ -17,10 +17,11 @@ export function Header({ theme }: { theme: ThemeName }) {
 
   return (
     <div className="font-nunito absolute top-0 right-0 left-0 z-30">
+      {/* Logo files are cropped to the logo; every edition shares this center. */}
       <img
         src={c.logo}
         alt=""
-        className="absolute top-0 left-0 h-[160px] w-[1920px]"
+        className="absolute top-[58px] left-[1608px] h-[90px] -translate-x-1/2"
       />
 
       <div
