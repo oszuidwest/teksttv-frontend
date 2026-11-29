@@ -22,8 +22,9 @@ This application is intentionally designed as a "dumb playout" system. It simply
 
 The app supports multiple channels with different visual themes:
 
-- **ZuidWest TV1** (`/zuidwest-1/`) — green theme
-- **ZuidWest TV2** (`/zuidwest-2/`) — blue theme
+- **ZuidWest TV1** (`/zuidwest-1/`) — ZuidWest theme, green, current logo
+- **ZuidWest TV2** (`/zuidwest-2/`) — ZuidWest theme, blue, current logo
+- **De Baronie** (`/baronie/`) — ZuidWest theme, green; plays the BredaNu feed
 - **Rucphen RTV** (`/rucphen/`) — custom theme
 - **BredaNu** (`/bredanu/`) — yellow theme
 
@@ -66,7 +67,7 @@ Any channel page can be pointed at an arbitrary feed via query parameters, keepi
 | `?feed=<url>`     | Overrides this page's feed endpoint or API prefix                |
 | `?channel=<slug>` | Enables channel-payload mode and fetches `<feed>?channel=<slug>` |
 
-Pages with a built-in channel, such as `/zuidwest-1/` and `/zuidwest-2/`, use channel-payload mode by default. Their `apiBase` is the full payload endpoint and the app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
+Pages with a built-in channel, such as `/zuidwest-1/`, `/zuidwest-2/` and `/baronie/`, use channel-payload mode by default. Their `apiBase` is the full payload endpoint and the app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
 
 Pages without a built-in channel, such as `/rucphen/`, use split-endpoint mode by default. Their `apiBase` is an API prefix and the app fetches slides from `<feed>/teksttv-slides` and ticker items from `<feed>/teksttv-ticker`. Adding `?channel=<slug>` to these pages switches them to channel-payload mode, so combine it with a `?feed=<url>` that points at a payload endpoint returning `{ slides, ticker }`.
 
@@ -93,7 +94,7 @@ The Release workflow only creates a new release if the version in `package.json`
 
 All slides are 1920x1080 pixels. Each slide has a `duration` (in milliseconds) that determines how long it is displayed.
 
-> **Note:** The `caption` and `attribution` fields on text and image slides are rendered only by **BredaNu**. The ZuidWest and Rucphen templates ignore these fields, so they will not appear on screen there.
+> **Note:** **BredaNu** renders `caption` and `attribution` on text and image slides. **ZuidWest** renders `attribution` as a photo credit on text slides and both fields on image slides; it does not show the caption of a text slide's photo. **Rucphen** ignores both fields.
 
 ### Text Slide
 

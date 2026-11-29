@@ -18,7 +18,7 @@ export function Header({ theme }: { theme: ThemeName }) {
   return (
     <div className="font-nunito absolute top-0 right-0 left-0 z-30">
       <img
-        src="/logos/top-bar.svg"
+        src={c.logo}
         alt=""
         className="absolute top-0 left-0 h-[160px] w-[1920px]"
       />
@@ -31,7 +31,7 @@ export function Header({ theme }: { theme: ThemeName }) {
           className="mr-[10px] size-[36px]"
           viewBox="0 0 40 40"
           fill="none"
-          stroke={c.accentMid}
+          stroke={c.clockIcon}
           strokeWidth="4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -44,7 +44,10 @@ export function Header({ theme }: { theme: ThemeName }) {
         </span>
       </div>
 
-      <div className="absolute top-[73px] left-[393px] flex h-[54px] items-center rounded-full border-2 border-white px-[24px]">
+      <div
+        className="absolute top-[73px] left-[393px] flex h-[54px] items-center rounded-full border-2 border-white px-[24px]"
+        style={{ backgroundColor: c.dateBg }}
+      >
         <span className="text-[38px] leading-none font-bold text-white">
           <DateDisplay />
         </span>
