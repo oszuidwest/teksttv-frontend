@@ -33,3 +33,6 @@ public/dev/
 *.md
 !README.md
 !CLAUDE.md
+
+# Wrangler
+.wrangler
