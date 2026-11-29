@@ -44,7 +44,10 @@ export function Header({ theme }: { theme: ThemeName }) {
         </span>
       </div>
 
-      <div className="absolute top-[73px] left-[393px] flex h-[54px] items-center rounded-full border-2 border-white px-[24px]">
+      <div
+        className="absolute top-[73px] left-[393px] flex h-[54px] items-center rounded-full border-2 border-white px-[24px]"
+        style={{ backgroundColor: c.dateBg }}
+      >
         <span className="text-[38px] leading-none font-bold text-white">
           <DateDisplay />
         </span>
