@@ -58,6 +58,10 @@ A small overlay in the top-right corner shows the current playback state and sli
 
 In development mode (`bun run dev`), navigation is always enabled. In production, add the `?nav` query parameter to the URL to activate it.
 
+### Next Slide From a Playout
+
+A playout that switches to the page mid-rotation can dispatch a `teksttv:next` event on `window`, for example with `window.dispatchEvent(new Event('teksttv:next'))` from the browser source. The page then moves to the next slide straight away, without the transition, and gives it its full duration.
+
 ### Feed Override
 
 Any channel page can be pointed at an arbitrary feed via query parameters, keeping that page's theme. The app has two fetch modes:

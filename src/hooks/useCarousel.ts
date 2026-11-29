@@ -32,6 +32,8 @@ export interface CarouselState {
   iframeUrls: string[]
   paused: boolean
   error: string | null
+  /** Counts ticks, so the slide timer restarts even when the slide stays. */
+  ticks: number
 }
 
 export type CarouselAction =
@@ -61,6 +63,7 @@ export const initialCarouselState: CarouselState = {
   iframeUrls: [],
   paused: false,
   error: null,
+  ticks: 0,
 }
 
 /**
@@ -203,6 +206,7 @@ export function carouselReducer(
         tickerItems,
         nextTickerItems,
         tickerIndex,
+        ticks: state.ticks + 1,
       }
     }
 
@@ -399,6 +403,14 @@ export function useCarousel({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
+  // A playout sends `teksttv:next` when it switches to this page (see README).
+  useEffect(() => {
+    const handleNext = () => dispatch({ type: 'TICK' })
+    window.addEventListener('teksttv:next', handleNext)
+    return () => window.removeEventListener('teksttv:next', handleNext)
+  }, [])
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: state.ticks restarts the timer after a tick that keeps the same slide.
   useEffect(() => {
     if (state.slides.length === 0) return
     if (state.paused) return
@@ -416,7 +428,7 @@ export function useCarousel({
     }, currentDuration)
 
     return () => clearInterval(timer)
-  }, [state.slides, state.currentSlide, state.paused])
+  }, [state.slides, state.currentSlide, state.paused, state.ticks])
 
   // Derived, not stored: everything the current and pending slide sets need.
   const imagesToPreload = [

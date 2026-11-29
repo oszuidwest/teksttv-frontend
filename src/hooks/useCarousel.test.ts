@@ -157,3 +157,13 @@ describe('carousel reducer initial retry behavior', () => {
     expect(loadedState.tickerItems).toEqual([ticker])
   })
 })
+
+test('a tick on a one-slide deck is counted, so the slide timer restarts', () => {
+  const loaded = carouselReducer(initialCarouselState, {
+    type: 'LOAD_INITIAL',
+    slides: [slide],
+    ticker: [],
+  })
+
+  expect(carouselReducer(loaded, { type: 'TICK' }).ticks).toBe(1)
+})
