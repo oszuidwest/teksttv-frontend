@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "wrangler dev",
     "test": "bun test",
     "check": "astro check && tsc --noEmit && bun test && biome ci .",
     "fix": "biome check --write .",
@@ -30,6 +30,7 @@
     "@types/bun": "^1.4.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.1"
   }
 }

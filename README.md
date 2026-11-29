@@ -40,7 +40,7 @@ This project uses [Bun](https://bun.sh/) as its package manager and runtime.
 bun install      # Install dependencies
 bun run dev      # Start development server
 bun run build    # Production build
-bun run preview  # Preview production build
+bun run preview  # Serve the production build with Wrangler
 bun run check    # Run all CI checks locally (Astro, TypeScript, tests, Biome)
 bun run fix      # Auto-fix linting and formatting issues
 bun run fix:unsafe  # Auto-fix including unsafe fixes (e.g. Tailwind class sorting)
@@ -95,6 +95,12 @@ Two GitHub Actions workflows handle automation:
 | **Release** | Manual   | Runs quality checks, builds, and creates a GitHub release                            |
 
 The Release workflow only creates a new release if the version in `package.json` differs from the latest Git tag. Pre-release versions (containing `alpha`, `beta`, or `rc`) are marked accordingly.
+
+### Deployment
+
+The site is a static Cloudflare Worker. [`wrangler.jsonc`](wrangler.jsonc) serves the `dist/` folder as static assets, with no Worker script. [`public/_headers`](public/_headers) adds security headers to every response. Cloudflare Workers Builds deploys it. In its settings, pick `main` as the production branch, set the build command to `bun run build` and turn on preview builds for other branches. The deploy and preview commands stay on their defaults.
+
+After `bun run build`, `bun run preview` serves the built files locally with Wrangler. Paths that don't exist return a 404, so a mistyped channel path fails visibly.
 
 ## Slide Types
 
