@@ -22,8 +22,6 @@ This application is intentionally designed as a "dumb playout" system. It simply
 
 The app supports multiple channels with different visual themes:
 
-- **ZuidWest TV1** (`/zuidwest-1/`) — ZuidWest theme, green, current logo
-- **ZuidWest TV2** (`/zuidwest-2/`) — ZuidWest theme, blue, current logo
 - **Het Markiezaat** (`/markiezaat/`) — ZuidWest theme, blue; plays the TV1 feed
 - **De Heerlijkheid** (`/heerlijkheid/`) — ZuidWest theme, red; plays the TV2 feed
 - **De Baronie** (`/baronie/`) — ZuidWest theme, green; plays the ZuidWest de Baronie feed
@@ -74,7 +72,7 @@ Any channel page can be pointed at an arbitrary feed via query parameters, keepi
 
 The app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
 
-Example: `/zuidwest-1/?feed=https://example.com/wp-json/teksttv/v1/slides&channel=intern`. When omitted, the page's built-in feed and channel are used. Feed URLs may include their own query string (percent-encode the `feed` value then); the app sets `channel` on it and keeps the other parameters.
+Example: `/markiezaat/?feed=https://example.com/wp-json/teksttv/v1/slides&channel=intern`. When omitted, the page's built-in feed and channel are used. Feed URLs may include their own query string (percent-encode the `feed` value then); the app sets `channel` on it and keeps the other parameters.
 
 ### Code Quality
 
