@@ -5,7 +5,7 @@ import {
   formatFeedUrlForDisplay,
 } from './feedUrls'
 
-const locationHref = 'https://playout.example/zuidwest-1/?nav'
+const locationHref = 'https://playout.example/markiezaat/?nav'
 
 describe('feed URL helpers', () => {
   test('encodes channel values instead of allowing query injection', () => {
