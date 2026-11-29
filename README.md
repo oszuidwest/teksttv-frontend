@@ -39,7 +39,7 @@ This project uses [Bun](https://bun.sh/) as its package manager and runtime.
 bun install      # Install dependencies
 bun run dev      # Start development server
 bun run build    # Production build
-bun run preview  # Preview production build
+bun run preview  # Serve the production build with Wrangler
 bun run check    # Run all CI checks locally (Astro, TypeScript, tests, Biome)
 bun run fix      # Auto-fix linting and formatting issues
 bun run fix:unsafe  # Auto-fix including unsafe fixes (e.g. Tailwind class sorting)
@@ -97,19 +97,11 @@ The Release workflow only creates a new release if the version in `package.json`
 
 ### Deployment
 
-The site is a static Cloudflare Worker. [`wrangler.jsonc`](wrangler.jsonc) serves the `dist/` folder as static assets, with no Worker script. Workers Builds in the Cloudflare dashboard needs these settings:
+The site is a static Cloudflare Worker. [`wrangler.jsonc`](wrangler.jsonc) serves the `dist/` folder as static assets, with no Worker script. Cloudflare Workers Builds deploys it. In its settings, pick `main` as the production branch, set the build command to `bun run build` and turn on preview builds for other branches. The deploy and preview commands stay on their defaults.
 
-| Setting           | Value                   |
-| ----------------- | ----------------------- |
-| Build command     | `bun run build`         |
-| Deploy command    | `bunx wrangler deploy`  |
-| Production branch | `main`                  |
-| Preview builds    | On, for all branches    |
-| Preview command   | `bunx wrangler preview` |
+After `bun run build`, `bun run preview` serves the built files locally with Wrangler. [`public/_headers`](public/_headers) adds security headers to the static files.
 
-Run `bun run build && bunx wrangler dev` to try the production setup locally. [`public/_headers`](public/_headers) sets the response headers that Cloudflare Pages used to add by default.
-
-Paths that don't exist return a 404 on purpose, so a mistyped playout URL fails visibly. Pages used to serve the station picker for those.
+Paths that don't exist return a 404, so a mistyped playout URL fails visibly.
 
 ## Slide Types
 
