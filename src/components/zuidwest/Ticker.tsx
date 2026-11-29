@@ -1,9 +1,5 @@
 import type { TickerItem } from '../../types'
-
-const themes = {
-  green: { arrow: '#82ba26', tickerBg: '#e0eec9' },
-  blue: { arrow: '#009fe3', tickerBg: '#bfe7f8' },
-} as const
+import { type ThemeName, themes } from './theme'
 
 function parseTicker(message: string) {
   const colonIndex = message.indexOf(': ')
@@ -19,11 +15,11 @@ function parseTicker(message: string) {
 export function Ticker({
   items,
   currentIndex,
-  theme = 'green',
+  theme,
 }: {
   items: TickerItem[]
   currentIndex: number
-  theme?: 'green' | 'blue'
+  theme: ThemeName
 }) {
   if (items.length === 0) return null
 
@@ -32,23 +28,23 @@ export function Ticker({
 
   return (
     <div
-      className="flex h-[68px] items-center rounded-bl-[40px] font-nunito"
+      className="font-nunito flex h-[68px] items-center rounded-bl-[40px]"
       style={{ backgroundColor: c.tickerBg }}
     >
-      <div className="flex items-center pl-[56px]">
+      <div className="flex min-w-0 items-center px-[56px]">
         {label && (
           <span
-            className="font-black text-[40px] text-black leading-none"
+            className="shrink-0 text-[40px] leading-none font-black text-black"
             dangerouslySetInnerHTML={{ __html: label }}
           />
         )}
 
         {label && (
           <svg
-            className="mx-[21px] h-[36px] w-[42px]"
+            className="mx-[21px] h-[36px] w-[42px] shrink-0"
             viewBox="-3 -3 42 36"
             fill="none"
-            stroke={c.arrow}
+            stroke={c.tickerArrow}
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="miter"
@@ -59,7 +55,7 @@ export function Ticker({
         )}
 
         <span
-          className="font-[500] text-[#1d1d1b] text-[40px] leading-none"
+          className="h-[68px] truncate text-[40px] leading-[68px] font-[500] text-[#1d1d1b]"
           dangerouslySetInnerHTML={{ __html: content }}
         />
       </div>

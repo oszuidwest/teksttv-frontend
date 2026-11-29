@@ -3,17 +3,17 @@ import Layout from '../../../layouts/Layout.astro'
 import { Frame } from '../../../components/zuidwest/Frame'
 import { TextSlide } from '../../../components/zuidwest/TextSlide'
 import { Ticker } from '../../../components/zuidwest/Ticker'
-import { DevOverlay } from '../../../components/zuidwest/DevOverlay'
+import { DevOverlay } from '../../../components/DevOverlay'
 
 const samplePhotoUrl = new URL('/dev/sample-photo.png', Astro.url).toString()
 ---
 
 <Layout title="Dev - ZuidWest Text (with photo)">
   <div class="relative h-[1080px] w-[1920px]">
-    <Frame client:only="react" theme="green">
+    <Frame client:only="react" theme="baronie">
       <TextSlide
         client:only="react"
-        theme="green"
+        theme="baronie"
         content={{
           type: 'text',
           duration: 10000,
@@ -21,12 +21,13 @@ const samplePhotoUrl = new URL('/dev/sample-photo.png', Astro.url).toString()
           body: '<p>ZUNDERT - Anno 2024 zit de boswachter niet de hele dag in het bos, maar ook op kantoor. Daar is iets voor bedacht, namelijk een mobiel boskantoor. Als aanhangwagen, gekoppeld aan de pick-uptruck, kunnen boswachters van Staatsbosbeheer ook in het bos met de laptop aan de slag. Met de mobiele werkplek kunnen boswachters zowel administratieve als fysieke werkzaamheden in het bos verrichten.</p>',
           image: {
             url: samplePhotoUrl,
+            attribution: 'Naam Fotograaf',
           },
         }}
       >
         <Ticker
           client:only="react"
-          theme="green"
+          theme="baronie"
           items={[{ message: 'Morgen op TV: Verborgen Parels' }]}
           currentIndex={0}
         />

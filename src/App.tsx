@@ -1,30 +1,48 @@
-import type { ComponentType } from 'react'
+import { useEffect, useState } from 'react'
 import { useCarousel } from './hooks/useCarousel'
-import type {
-  FullScreenSlideData,
-  TextSlideData,
-  TickerItem,
-  WeatherSlideData,
-} from './types'
+import {
+  type IframeSlideComponent,
+  renderSlide,
+  type SlideKit,
+} from './SlideRenderer'
 
-interface SlideComponents {
-  text: ComponentType<{ content: TextSlideData; children?: React.ReactNode }>
-  image: ComponentType<{
-    content: FullScreenSlideData
-    children?: React.ReactNode
-  }>
-  weather?: ComponentType<{
-    content: WeatherSlideData
-    children?: React.ReactNode
-  }>
+const INACTIVE_IFRAME_REFRESH_MS = 5 * 60 * 1000
+
+function PersistentIframeSlide({
+  component: IframeSlide,
+  url,
+  active,
+}: {
+  component: IframeSlideComponent
+  url: string
+  active: boolean
+}) {
+  const [refreshEpoch, setRefreshEpoch] = useState(0)
+
+  useEffect(() => {
+    if (active) return
+
+    const refreshInterval = setInterval(
+      () => setRefreshEpoch((epoch) => epoch + 1),
+      INACTIVE_IFRAME_REFRESH_MS,
+    )
+
+    return () => clearInterval(refreshInterval)
+  }, [active])
+
+  return (
+    <div
+      className="pointer-events-none"
+      style={{ visibility: active ? 'visible' : 'hidden' }}
+    >
+      <IframeSlide key={refreshEpoch} url={url} active={active} />
+    </div>
+  )
 }
 
-interface AppProps {
+interface AppProps extends SlideKit {
   apiBase: string
   channel?: string
-  slides: SlideComponents
-  Ticker: ComponentType<{ items: TickerItem[]; currentIndex: number }>
-  Frame?: ComponentType<{ children: React.ReactNode }>
 }
 
 function App({ apiBase, channel, slides, Ticker, Frame }: AppProps) {
@@ -34,56 +52,71 @@ function App({ apiBase, channel, slides, Ticker, Frame }: AppProps) {
     tickerItems,
     tickerIndex,
     imagesToPreload,
+    iframeUrls,
     paused,
+    error,
     navEnabled,
   } = useCarousel({ apiBase, channel })
 
   if (slideData.length === 0) {
+    if (error) {
+      return (
+        <div className="flex h-[1080px] w-[1920px] items-center justify-center bg-black p-24 text-white">
+          <div className="max-w-[1180px] border-l-8 border-red-500 bg-zinc-950 px-12 py-10 shadow-2xl">
+            <h1 className="mb-6 text-6xl font-bold">Feed niet beschikbaar</h1>
+            <p className="mb-6 text-4xl leading-tight break-words">{error}</p>
+            <p className="text-2xl text-zinc-300">
+              Controleer de feed-url, channel-parameter, CORS en JSON-output. De
+              app probeert automatisch opnieuw te laden.
+            </p>
+          </div>
+        </div>
+      )
+    }
+
     return <div>Loading...</div>
   }
 
-  const TextSlide = slides.text
-  const ImageSlide = slides.image
-  const WeatherSlide = slides.weather
   const currentSlideData = slideData[currentSlide] ?? slideData[0]
   if (!currentSlideData) {
     return <div>Loading...</div>
   }
 
+  const IframeSlide = slides.iframe
+  const activeIframeUrl =
+    currentSlideData.type === 'iframe' ? currentSlideData.url : null
+
   const tickerElement = (
     <Ticker items={tickerItems} currentIndex={tickerIndex} />
   )
 
-  let slide: React.ReactNode
-  if (currentSlideData.type === 'text') {
-    slide = (
-      <TextSlide key={currentSlide} content={currentSlideData}>
-        {tickerElement}
-      </TextSlide>
-    )
-  } else if (currentSlideData.type === 'weather' && WeatherSlide) {
-    slide = (
-      <WeatherSlide key={currentSlide} content={currentSlideData}>
-        {tickerElement}
-      </WeatherSlide>
-    )
-  } else {
-    slide = (
-      <ImageSlide
-        key={currentSlide}
-        content={currentSlideData as FullScreenSlideData}
-      >
-        {tickerElement}
-      </ImageSlide>
-    )
-  }
+  // Keep keyed iframe URLs mounted so returning embeds do not reload; inactive
+  // instances refresh periodically without touching the live slide.
+  const iframeLayer = IframeSlide
+    ? iframeUrls.map((url) => (
+        <PersistentIframeSlide
+          key={url}
+          component={IframeSlide}
+          url={url}
+          active={url === activeIframeUrl}
+        />
+      ))
+    : null
+
+  // Iframe slides render through the persistent layer; themes without an
+  // iframe component intentionally leave those slides blank.
+  const slideElement =
+    currentSlideData.type === 'iframe'
+      ? null
+      : renderSlide(slides, currentSlideData, tickerElement, currentSlide)
 
   const content = (
     <>
       {imagesToPreload.map((url) => (
         <link key={url} rel="preload" as="image" href={url} />
       ))}
-      {slide}
+      {slideElement}
+      {iframeLayer}
     </>
   )
 
@@ -91,7 +124,7 @@ function App({ apiBase, channel, slides, Ticker, Frame }: AppProps) {
     <div className="relative h-[1080px] w-[1920px]">
       {Frame ? <Frame>{content}</Frame> : content}
       {navEnabled && (
-        <div className="absolute top-2 right-2 z-50 rounded bg-black/70 px-3 py-1.5 font-mono text-white text-xs">
+        <div className="absolute top-2 right-2 z-50 rounded bg-black/70 px-3 py-1.5 font-mono text-xs text-white">
           {paused ? '⏸' : '▶'} {currentSlide + 1}/{slideData.length}
         </div>
       )}

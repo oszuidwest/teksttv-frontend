@@ -1,7 +1,5 @@
-// Runtime-validated example payloads for the channel schema.
-// Each example is checked twice: at compile time via `satisfies`, and at
-// runtime via `Schema.parse` so the schema and the documented examples
-// can never silently drift apart.
+// Example payloads use `satisfies` and Zod parsing so documented JSON stays
+// aligned with ChannelPayloadSchema.
 
 import { describe, expect, test } from 'bun:test'
 import type { z } from 'zod'
@@ -11,8 +9,11 @@ import {
   CommercialSlideDataSchema,
   type CommercialTransitionSlideData,
   CommercialTransitionSlideDataSchema,
+  type IframeSlideData,
+  IframeSlideDataSchema,
   type ImageSlideData,
   ImageSlideDataSchema,
+  SlideDataSchema,
   type TextSlideData,
   TextSlideDataSchema,
   type TickerItem,
@@ -55,9 +56,8 @@ const imageSlideWithMeta = {
   attribution: 'Photo by John Smith',
 } satisfies ImageSlideData
 
-// Date strings and day_short follow the Dutch format the production CMS
-// emits ("zaterdag 9 mei", day_short "vandaag" for today and "ma"/"di"/...
-// for following days), as documented on WeatherDaySchema.
+// Mirrors CMS output: dates such as `zaterdag 9 mei`, `vandaag` for today,
+// then `ma`, `di`, and so on.
 const weatherSlide = {
   type: 'weather',
   duration: 20000,
@@ -101,13 +101,19 @@ const commercialTransitionSlide = {
   url: 'https://example.com/transition.jpg',
 } satisfies CommercialTransitionSlideData
 
+const iframeSlide = {
+  type: 'iframe',
+  duration: 30000,
+  url: 'https://example.com/dashboard',
+} satisfies IframeSlideData
+
 const tickerItems = [
   { message: 'Now on air: Morning Show' },
   { message: 'Breaking: Local news update' },
 ] satisfies TickerItem[]
 
 const fullPayload = {
-  slides: [textSlide, weatherSlide, imageSlide],
+  slides: [textSlide, weatherSlide, imageSlide, iframeSlide],
   ticker: tickerItems,
 } satisfies z.infer<typeof ChannelPayloadSchema>
 
@@ -142,6 +148,14 @@ describe('schema examples accept documented payloads', () => {
     expect(() =>
       CommercialTransitionSlideDataSchema.parse(commercialTransitionSlide),
     ).not.toThrow()
+  })
+
+  test('IframeSlideDataSchema parses iframe slide', () => {
+    expect(() => IframeSlideDataSchema.parse(iframeSlide)).not.toThrow()
+  })
+
+  test('SlideDataSchema parses iframe slide through the union', () => {
+    expect(() => SlideDataSchema.parse(iframeSlide)).not.toThrow()
   })
 
   test.each(tickerItems)('TickerItemSchema parses ticker item #%#', (item) => {
