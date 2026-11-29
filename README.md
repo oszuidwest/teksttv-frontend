@@ -94,7 +94,7 @@ The Release workflow only creates a new release if the version in `package.json`
 
 All slides are 1920x1080 pixels. Each slide has a `duration` (in milliseconds) that determines how long it is displayed.
 
-> **Note:** The `caption` and `attribution` fields on text and image slides are rendered only by **BredaNu**. The ZuidWest and Rucphen templates ignore these fields, so they will not appear on screen there.
+> **Note:** **BredaNu** renders `caption` and `attribution` on text and image slides. **ZuidWest** renders `attribution` as a photo credit on text slides and both fields on image slides; it does not show the caption of a text slide's photo. **Rucphen** ignores both fields.
 
 ### Text Slide
 
