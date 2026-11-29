@@ -98,11 +98,9 @@ The Release workflow only creates a new release if the version in `package.json`
 
 ### Deployment
 
-The site is a static Cloudflare Worker. [`wrangler.jsonc`](wrangler.jsonc) serves the `dist/` folder as static assets, with no Worker script. Cloudflare Workers Builds deploys it. In its settings, pick `main` as the production branch, set the build command to `bun run build` and turn on preview builds for other branches. The deploy and preview commands stay on their defaults.
+The site is a static Cloudflare Worker. [`wrangler.jsonc`](wrangler.jsonc) serves the `dist/` folder as static assets, with no Worker script. [`public/_headers`](public/_headers) adds security headers to every response. Cloudflare Workers Builds deploys it. In its settings, pick `main` as the production branch, set the build command to `bun run build` and turn on preview builds for other branches. The deploy and preview commands stay on their defaults.
 
-After `bun run build`, `bun run preview` serves the built files locally with Wrangler. [`public/_headers`](public/_headers) adds security headers to the static files.
-
-Paths that don't exist return a 404, so a mistyped playout URL fails visibly.
+After `bun run build`, `bun run preview` serves the built files locally with Wrangler. Paths that don't exist return a 404, so a mistyped channel path fails visibly.
 
 ## Slide Types
 
