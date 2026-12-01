@@ -26,7 +26,7 @@ The app supports multiple channels with different visual themes:
 - **ZuidWest TV2** (`/zuidwest-2/`) — ZuidWest theme, blue, current logo
 - **Het Markiezaat** (`/markiezaat/`) — ZuidWest theme, blue; plays the TV1 feed
 - **De Heerlijkheid** (`/heerlijkheid/`) — ZuidWest theme, red; plays the TV2 feed
-- **De Baronie** (`/baronie/`) — ZuidWest theme, green; plays the BredaNu feed
+- **De Baronie** (`/baronie/`) — ZuidWest theme, green; plays the ZuidWest de Baronie feed
 - **Rucphen RTV** (`/rucphen/`) — custom theme
 
 ## Development
