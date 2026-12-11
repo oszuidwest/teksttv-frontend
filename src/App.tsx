@@ -6,7 +6,7 @@ import {
   type SlideKit,
 } from './SlideRenderer'
 
-const INACTIVE_IFRAME_REFRESH_MS = 5 * 60 * 1000
+const IFRAME_MAX_AGE_MS = 5 * 60 * 1000
 
 function PersistentIframeSlide({
   component: IframeSlide,
@@ -17,25 +17,31 @@ function PersistentIframeSlide({
   url: string
   active: boolean
 }) {
-  const [refreshEpoch, setRefreshEpoch] = useState(0)
+  // Doubles as the iframe's key, so renewing it is the reload.
+  const [loadedAt, setLoadedAt] = useState(() => Date.now())
 
   useEffect(() => {
+    // Reloading an embed that is on screen puts a blank frame in front of the
+    // viewer, so only hidden ones are reloaded.
     if (active) return
 
-    const refreshInterval = setInterval(
-      () => setRefreshEpoch((epoch) => epoch + 1),
-      INACTIVE_IFRAME_REFRESH_MS,
+    // What is left of the embed's lifetime, not a fresh window per hand-over:
+    // a playlist shorter than IFRAME_MAX_AGE_MS would never reach the end of
+    // one.
+    const refresh = setTimeout(
+      () => setLoadedAt(Date.now()),
+      Math.max(0, IFRAME_MAX_AGE_MS - (Date.now() - loadedAt)),
     )
 
-    return () => clearInterval(refreshInterval)
-  }, [active])
+    return () => clearTimeout(refresh)
+  }, [active, loadedAt])
 
   return (
     <div
       className="pointer-events-none"
       style={{ visibility: active ? 'visible' : 'hidden' }}
     >
-      <IframeSlide key={refreshEpoch} url={url} active={active} />
+      <IframeSlide key={loadedAt} url={url} active={active} />
     </div>
   )
 }
