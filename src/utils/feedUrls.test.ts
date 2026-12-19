@@ -1,9 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import {
-  createChannelFeedUrl,
-  createSplitFeedEndpointUrl,
-  formatFeedUrlForDisplay,
-} from './feedUrls'
+import { createChannelFeedUrl, formatFeedUrlForDisplay } from './feedUrls'
 
 const locationHref = 'https://playout.example/zuidwest-1/?nav'
 
@@ -34,40 +30,6 @@ describe('feed URL helpers', () => {
     expect(url.toString()).toBe(
       'https://example.com/wp-json/teksttv/v1/slides?site=5&channel=intern',
     )
-  })
-
-  test('appends split endpoints before an existing query string', () => {
-    const url = createSplitFeedEndpointUrl(
-      'https://cms.example/wp-json/zw/v1?site=5',
-      'teksttv-slides',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe(
-      'https://cms.example/wp-json/zw/v1/teksttv-slides?site=5',
-    )
-  })
-
-  test('normalizes trailing slashes in split endpoint URLs', () => {
-    const url = createSplitFeedEndpointUrl(
-      'https://cms.example/wp-json/zw/v1/',
-      'teksttv-ticker',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe(
-      'https://cms.example/wp-json/zw/v1/teksttv-ticker',
-    )
-  })
-
-  test('appends split endpoints to host-only bases', () => {
-    const url = createSplitFeedEndpointUrl(
-      'https://cms.example',
-      'teksttv-slides',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe('https://cms.example/teksttv-slides')
   })
 
   test('resolves relative feed URLs against the current page', () => {

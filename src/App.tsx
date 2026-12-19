@@ -48,7 +48,7 @@ function PersistentIframeSlide({
 
 interface AppProps extends SlideKit {
   apiBase: string
-  channel?: string
+  channel: string
 }
 
 function App({ apiBase, channel, slides, Ticker, Frame }: AppProps) {
