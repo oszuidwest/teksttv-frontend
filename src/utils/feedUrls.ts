@@ -1,31 +1,13 @@
 const SENSITIVE_SEARCH_PARAM_PATTERN =
   /(?:token|key|secret|password|passwd|pwd|auth|signature|sig|bearer|credential)/i
 
-function createBaseFeedUrl(
-  apiBase: string,
-  locationHref = window.location.href,
-) {
-  return new URL(apiBase, locationHref)
-}
-
 export function createChannelFeedUrl(
   apiBase: string,
   channel: string,
   locationHref = window.location.href,
 ) {
-  const url = createBaseFeedUrl(apiBase, locationHref)
+  const url = new URL(apiBase, locationHref)
   url.searchParams.set('channel', channel)
-  return url
-}
-
-export function createSplitFeedEndpointUrl(
-  apiBase: string,
-  endpoint: 'teksttv-slides' | 'teksttv-ticker',
-  locationHref = window.location.href,
-) {
-  const url = createBaseFeedUrl(apiBase, locationHref)
-  const basePath = url.pathname.replace(/\/+$/, '')
-  url.pathname = `${basePath}/${endpoint}`
   return url
 }
 

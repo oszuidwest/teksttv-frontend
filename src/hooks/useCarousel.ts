@@ -4,7 +4,6 @@ import type { SlideData, TickerItem } from '../types'
 import { SlideDataSchema, TickerItemSchema } from '../types'
 import {
   createChannelFeedUrl,
-  createSplitFeedEndpointUrl,
   formatFeedUrlForDisplay,
 } from '../utils/feedUrls'
 
@@ -273,80 +272,45 @@ export function useCarousel({
   channel: channelProp,
 }: {
   apiBase: string
-  channel?: string
+  channel: string
 }) {
   const [state, dispatch] = useReducer(carouselReducer, initialCarouselState)
 
   const fetchData = useCallback(
     async (isInitialLoad: boolean) => {
-      // Channel mode expects apiBase to be a complete payload endpoint. Without
-      // a channel, apiBase is a prefix for the split slides/ticker endpoints.
+      // apiBase is a complete payload endpoint returning { slides, ticker }.
       const apiBase = feedOverride ?? apiBaseProp
       const channel = channelOverride ?? channelProp
       try {
-        let slidesData: unknown
-        let tickerData: unknown
-        let slidesSourceUrl: URL
-
-        if (channel) {
-          const url = createChannelFeedUrl(apiBase, channel)
-          slidesSourceUrl = url
-          const response = await fetchFeed(url)
-          if (!response.ok) {
-            throw new Error(
-              `Unable to fetch channel feed ${formatFeedUrlForDisplay(url)} (status ${response.status})`,
-            )
-          }
-          const data = (await readJson(response, url)) as {
-            slides?: unknown
-            ticker?: unknown
-          }
-          slidesData = data.slides
-          tickerData = data.ticker
-        } else {
-          const slidesUrl = createSplitFeedEndpointUrl(
-            apiBase,
-            'teksttv-slides',
+        const url = createChannelFeedUrl(apiBase, channel)
+        const response = await fetchFeed(url)
+        if (!response.ok) {
+          throw new Error(
+            `Unable to fetch channel feed ${formatFeedUrlForDisplay(url)} (status ${response.status})`,
           )
-          const tickerUrl = createSplitFeedEndpointUrl(
-            apiBase,
-            'teksttv-ticker',
-          )
-          slidesSourceUrl = slidesUrl
-          const [slidesResponse, tickerResponse] = await Promise.all([
-            fetchFeed(slidesUrl),
-            fetchFeed(tickerUrl),
-          ])
-          if (!slidesResponse.ok || !tickerResponse.ok) {
-            throw new Error(
-              `Unable to fetch feed (slides ${slidesResponse.status} from ${formatFeedUrlForDisplay(slidesUrl)}, ticker ${tickerResponse.status} from ${formatFeedUrlForDisplay(tickerUrl)})`,
-            )
-          }
-          const [rawSlidesData, rawTickerData] = await Promise.all([
-            readJson(slidesResponse, slidesUrl),
-            readJson(tickerResponse, tickerUrl),
-          ])
-          slidesData = rawSlidesData
-          tickerData = rawTickerData
+        }
+        const data = (await readJson(response, url)) as {
+          slides?: unknown
+          ticker?: unknown
         }
 
-        const source = channel ? `channel ${channel}` : 'feed'
+        const source = `channel ${channel}`
         const newSlides = getValidItems(
           SlideDataSchema,
-          slidesData,
+          data.slides,
           source,
           'slide',
         )
         const newTickerItems = getValidItems(
           TickerItemSchema,
-          tickerData,
+          data.ticker,
           source,
           'ticker item',
         )
 
         if (newSlides.length === 0) {
           throw new Error(
-            `Feed returned no valid slides from ${formatFeedUrlForDisplay(slidesSourceUrl)}`,
+            `Feed returned no valid slides from ${formatFeedUrlForDisplay(url)}`,
           )
         }
 
