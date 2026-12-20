@@ -51,7 +51,7 @@ function DayColumn({ day }: { day: WeatherDay }) {
       />
       {/* Two reserved lines keep the other days' temperatures aligned. */}
       <span
-        className={`text-shadow-brand px-[24px] text-center leading-tight text-white ${
+        className={`text-shadow-brand shrink-0 px-[24px] text-center leading-tight text-white ${
           today ? 'text-[38px] font-bold' : 'mt-[6px] min-h-[2.5em] text-[30px]'
         }`}
       >
