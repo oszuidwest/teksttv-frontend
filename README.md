@@ -74,7 +74,7 @@ Any channel page can be pointed at an arbitrary feed via query parameters, keepi
 
 The app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
 
-Example: `/zuidwest-1/?feed=https://example.com/wp-json/teksttv/v1/slides&channel=intern`. When omitted, the page's built-in feed and channel are used. Feed URLs may include their own query string; the channel parameter is appended safely.
+Example: `/zuidwest-1/?feed=https://example.com/wp-json/teksttv/v1/slides&channel=intern`. When omitted, the page's built-in feed and channel are used. Feed URLs may include their own query string; the app sets `channel` on it and keeps the other parameters.
 
 ### Code Quality
 
