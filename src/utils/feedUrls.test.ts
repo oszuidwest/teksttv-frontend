@@ -11,36 +11,20 @@ describe('feed URL helpers', () => {
       locationHref,
     )
 
-    expect(url.searchParams.get('channel')).toBe('tv1&admin=1')
-    expect(url.searchParams.has('admin')).toBe(false)
     expect(url.toString()).toBe(
       'https://example.com/wp-json/teksttv/v1/slides?channel=tv1%26admin%3D1',
     )
   })
 
-  test('preserves existing feed query parameters when adding a channel', () => {
+  test('resolves relative feed URLs and replaces only the channel', () => {
     const url = createChannelFeedUrl(
-      'https://example.com/wp-json/teksttv/v1/slides?site=5',
+      '/wp-json/teksttv/v1/slides?site=5&channel=tv1',
       'intern',
       locationHref,
     )
 
-    expect(url.searchParams.get('site')).toBe('5')
-    expect(url.searchParams.get('channel')).toBe('intern')
     expect(url.toString()).toBe(
-      'https://example.com/wp-json/teksttv/v1/slides?site=5&channel=intern',
-    )
-  })
-
-  test('resolves relative feed URLs against the current page', () => {
-    const url = createChannelFeedUrl(
-      '/wp-json/zw/v1/teksttv',
-      'tv1',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe(
-      'https://playout.example/wp-json/zw/v1/teksttv?channel=tv1',
+      'https://playout.example/wp-json/teksttv/v1/slides?site=5&channel=intern',
     )
   })
 
