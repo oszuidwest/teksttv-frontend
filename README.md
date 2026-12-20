@@ -72,7 +72,7 @@ Any channel page can be pointed at an arbitrary feed via query parameters, keepi
 | `?feed=<url>`     | Overrides this page's feed endpoint |
 | `?channel=<slug>` | Overrides this page's channel       |
 
-Every page has a built-in feed and channel. Its `apiBase` is the full payload endpoint and the app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
+The app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
 
 Example: `/zuidwest-1/?feed=https://example.com/wp-json/teksttv/v1/slides&channel=intern`. When omitted, the page's built-in feed and channel are used. Feed URLs may include their own query string; the channel parameter is appended safely.
 

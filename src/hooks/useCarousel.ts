@@ -268,21 +268,20 @@ async function readJson(response: Response, url: URL) {
 }
 
 export function useCarousel({
-  apiBase: apiBaseProp,
+  feed: feedProp,
   channel: channelProp,
 }: {
-  apiBase: string
+  feed: string
   channel: string
 }) {
   const [state, dispatch] = useReducer(carouselReducer, initialCarouselState)
 
   const fetchData = useCallback(
     async (isInitialLoad: boolean) => {
-      // apiBase is a complete payload endpoint returning { slides, ticker }.
-      const apiBase = feedOverride ?? apiBaseProp
+      const feed = feedOverride ?? feedProp
       const channel = channelOverride ?? channelProp
       try {
-        const url = createChannelFeedUrl(apiBase, channel)
+        const url = createChannelFeedUrl(feed, channel)
         const response = await fetchFeed(url)
         if (!response.ok) {
           throw new Error(
@@ -326,7 +325,7 @@ export function useCarousel({
         }
       }
     },
-    [apiBaseProp, channelProp],
+    [feedProp, channelProp],
   )
 
   useEffect(() => {

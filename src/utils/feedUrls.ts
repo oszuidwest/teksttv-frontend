@@ -2,11 +2,11 @@ const SENSITIVE_SEARCH_PARAM_PATTERN =
   /(?:token|key|secret|password|passwd|pwd|auth|signature|sig|bearer|credential)/i
 
 export function createChannelFeedUrl(
-  apiBase: string,
+  feed: string,
   channel: string,
   locationHref = window.location.href,
 ) {
-  const url = new URL(apiBase, locationHref)
+  const url = new URL(feed, locationHref)
   url.searchParams.set('channel', channel)
   return url
 }
