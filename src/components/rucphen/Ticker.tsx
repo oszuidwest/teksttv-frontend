@@ -12,9 +12,10 @@ export const Ticker = ({
 
   return (
     <div className="font-tahoma absolute right-0 bottom-[91px] left-0 z-30 flex items-center bg-black text-[51px] font-bold tracking-wide text-[#F7BF19]">
-      <span className="min-w-0 grow truncate pl-[121px]">
-        {items[currentIndex].message}
-      </span>
+      <span
+        className="min-w-0 grow truncate pl-[121px]"
+        dangerouslySetInnerHTML={{ __html: items[currentIndex].message }}
+      />
       <div className="relative w-[10px] self-stretch">
         <svg
           className="h-full w-full fill-white"
