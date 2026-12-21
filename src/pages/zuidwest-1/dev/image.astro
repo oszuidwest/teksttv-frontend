@@ -7,10 +7,10 @@ import { Ticker } from '../../../components/zuidwest/Ticker'
 
 <Layout title="Dev - ZuidWest Image">
   <div class="relative h-[1080px] w-[1920px]">
-    <Frame client:only="react" theme="baronie">
+    <Frame client:only="react" theme="tv1">
       <ImageSlide
         client:only="react"
-        theme="baronie"
+        theme="tv1"
         content={{
           type: 'image',
           duration: 10000,
@@ -22,7 +22,7 @@ import { Ticker } from '../../../components/zuidwest/Ticker'
       >
         <Ticker
           client:only="react"
-          theme="baronie"
+          theme="tv1"
           items={[{ message: 'Morgen op TV: Tijd voor Senioren - Zundert' }]}
           currentIndex={0}
         />
