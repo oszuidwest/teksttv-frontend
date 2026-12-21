@@ -26,9 +26,6 @@ dist-ssr
 
 *.tsbuildinfo
 
-# Dev overlay design PNGs
-public/dev/
-
 # Markdown files (except documentation)
 *.md
 !README.md

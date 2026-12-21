@@ -8,10 +8,10 @@ import { DevOverlay } from '../../../components/DevOverlay'
 
 <Layout title="Dev - ZuidWest Text (no photo)">
   <div class="relative h-[1080px] w-[1920px]">
-    <Frame client:only="react" theme="baronie">
+    <Frame client:only="react" theme="tv1">
       <TextSlide
         client:only="react"
-        theme="baronie"
+        theme="tv1"
         content={{
           type: 'text',
           duration: 10000,
@@ -21,12 +21,12 @@ import { DevOverlay } from '../../../components/DevOverlay'
       >
         <Ticker
           client:only="react"
-          theme="baronie"
+          theme="tv1"
           items={[{ message: 'Morgen op TV: Tijd voor Senioren - Zundert' }]}
           currentIndex={0}
         />
       </TextSlide>
     </Frame>
-    <DevOverlay client:only="react" src="/dev/text-no-photo-green.png" />
+    <DevOverlay client:only="react" src="/zuidwest-1/dev/text-no-photo-green.png" />
   </div>
 </Layout>
