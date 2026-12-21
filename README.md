@@ -84,8 +84,6 @@ Before committing, run `bun run check` to verify your changes pass CI. If there 
 
 ### CI/CD
 
-Three GitHub Actions workflows handle automation:
-
 | Workflow         | Trigger  | Purpose                                                                              |
 | ---------------- | -------- | ------------------------------------------------------------------------------------ |
 | **Quality**      | PR       | Auto-fixes style issues, then runs `bun run check` (Astro, TypeScript, tests, Biome) |
