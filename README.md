@@ -96,7 +96,7 @@ The Release workflow only creates a new release if the version in `package.json`
 
 ### Deployment
 
-[`wrangler.jsonc`](wrangler.jsonc) serves `dist/` as static assets on a Cloudflare Worker, with no Worker script. Paths that don't exist return a 404, so a mistyped channel path fails visibly. [`public/_headers`](public/_headers) keeps the security headers that Pages sent by default.
+[`wrangler.jsonc`](wrangler.jsonc) serves `dist/` as static assets on a Cloudflare Worker, with no Worker script. Paths that don't exist return a 404, so a mistyped channel path fails visibly. [`public/_headers`](public/_headers) sets the `Referrer-Policy` and `X-Content-Type-Options` headers.
 
 Cloudflare Workers Builds deploys it. In its settings, pick `main` as the production branch, set the build command to `bun run build` and turn on preview builds for other branches.
 
