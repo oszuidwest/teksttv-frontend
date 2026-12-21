@@ -84,12 +84,13 @@ Before committing, run `bun run check` to verify your changes pass CI. If there 
 
 ### CI/CD
 
-Two GitHub Actions workflows handle automation:
+Three GitHub Actions workflows handle automation:
 
-| Workflow    | Trigger  | Purpose                                                                              |
-| ----------- | -------- | ------------------------------------------------------------------------------------ |
-| **Quality** | Push, PR | Auto-fixes style issues, then runs `bun run check` (Astro, TypeScript, tests, Biome) |
-| **Release** | Manual   | Runs quality checks, builds, and creates a GitHub release                            |
+| Workflow         | Trigger  | Purpose                                                                              |
+| ---------------- | -------- | ------------------------------------------------------------------------------------ |
+| **Quality**      | Push, PR | Auto-fixes style issues, then runs `bun run check` (Astro, TypeScript, tests, Biome) |
+| **Release**      | Manual   | Runs quality checks, builds, and creates a GitHub release                            |
+| **React Doctor** | Push, PR | Reports React issues on pull requests without failing the check                      |
 
 The Release workflow only creates a new release if the version in `package.json` differs from the latest Git tag. Pre-release versions (containing `alpha`, `beta`, or `rc`) are marked accordingly.
 
