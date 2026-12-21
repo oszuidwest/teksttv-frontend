@@ -136,7 +136,7 @@ All slides are 1920x1080 pixels. Each slide has a `duration` (in milliseconds) t
 
 ## Ticker
 
-A ticker bar at the bottom displays rotating messages. Messages support HTML and can include a label prefix (text before a colon is displayed in bold).
+A ticker bar at the bottom displays rotating messages. Messages support HTML. The ZuidWest theme shows text before a colon as a bold label.
 
 ## Auto-Refresh
 
