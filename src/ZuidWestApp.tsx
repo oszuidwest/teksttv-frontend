@@ -7,7 +7,7 @@ export default function ZuidWestApp({
   ...props
 }: {
   theme: ThemeName
-  apiBase: string
+  feed: string
   channel: string
 }) {
   return <App {...props} {...zuidwestKits[theme]} />

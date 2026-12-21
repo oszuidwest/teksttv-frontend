@@ -38,9 +38,10 @@ export const TextSlide = ({
 
     <div className="absolute inset-0 flex flex-col">
       <div className="z-20 mt-[92px] w-full bg-[#626671] px-[116px] py-[14px]">
-        <h1 className="text-shadow-brand text-[51px] font-bold tracking-wide text-white uppercase">
-          {content.title}
-        </h1>
+        <h1
+          className="text-shadow-brand text-[51px] font-bold tracking-wide text-white uppercase"
+          dangerouslySetInnerHTML={{ __html: content.title }}
+        />
       </div>
       <div className="relative mt-[12px] mb-[92px] grow overflow-hidden bg-[#70747D] px-[116px] pl-[602px]">
         <svg
