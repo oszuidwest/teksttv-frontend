@@ -47,11 +47,11 @@ function PersistentIframeSlide({
 }
 
 interface AppProps extends SlideKit {
-  apiBase: string
-  channel?: string
+  feed: string
+  channel: string
 }
 
-function App({ apiBase, channel, slides, Ticker, Frame }: AppProps) {
+function App({ feed, channel, slides, Ticker, Frame }: AppProps) {
   const {
     slides: slideData,
     currentSlide,
@@ -62,7 +62,7 @@ function App({ apiBase, channel, slides, Ticker, Frame }: AppProps) {
     paused,
     error,
     navEnabled,
-  } = useCarousel({ apiBase, channel })
+  } = useCarousel({ feed, channel })
 
   if (slideData.length === 0) {
     if (error) {

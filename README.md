@@ -27,7 +27,7 @@ The app supports multiple channels with different visual themes:
 - **Het Markiezaat** (`/markiezaat/`) — ZuidWest theme, blue; plays the TV1 feed
 - **De Heerlijkheid** (`/heerlijkheid/`) — ZuidWest theme, red; plays the TV2 feed
 - **De Baronie** (`/baronie/`) — ZuidWest theme, green; plays the ZuidWest de Baronie feed
-- **Rucphen RTV** (`/rucphen/`) — custom theme
+- **Rucphen RTV** (`/rucphen/`) — custom theme; plays the `rucphen` channel of the TV-krant site
 
 ## Development
 
@@ -65,18 +65,16 @@ A playout that switches to the page mid-rotation can dispatch a `teksttv:next` e
 
 ### Feed Override
 
-Any channel page can be pointed at an arbitrary feed via query parameters, keeping that page's theme. The app has two fetch modes:
+Any channel page can be pointed at an arbitrary feed via query parameters, keeping that page's theme:
 
-| Parameter         | Effect                                                           |
-| ----------------- | ---------------------------------------------------------------- |
-| `?feed=<url>`     | Overrides this page's feed endpoint or API prefix                |
-| `?channel=<slug>` | Enables channel-payload mode and fetches `<feed>?channel=<slug>` |
+| Parameter         | Effect                              |
+| ----------------- | ----------------------------------- |
+| `?feed=<url>`     | Overrides this page's feed endpoint |
+| `?channel=<slug>` | Overrides this page's channel       |
 
-Pages with a built-in channel, such as `/zuidwest-1/`, `/zuidwest-2/` and `/baronie/`, use channel-payload mode by default. Their `apiBase` is the full payload endpoint and the app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
+The app fetches `{ slides, ticker }` from `<feed>?channel=<slug>`.
 
-Pages without a built-in channel, such as `/rucphen/`, use split-endpoint mode by default. Their `apiBase` is an API prefix and the app fetches slides from `<feed>/teksttv-slides` and ticker items from `<feed>/teksttv-ticker`. Adding `?channel=<slug>` to these pages switches them to channel-payload mode, so combine it with a `?feed=<url>` that points at a payload endpoint returning `{ slides, ticker }`.
-
-Example: `/zuidwest-1/?feed=https://example.com/wp-json/teksttv/v1/slides&channel=intern`. When omitted, the page's built-in feed and channel are used. Feed URLs may include their own query string; the channel parameter is appended safely.
+Example: `/zuidwest-1/?feed=https://example.com/wp-json/teksttv/v1/slides&channel=intern`. When omitted, the page's built-in feed and channel are used. Feed URLs may include their own query string (percent-encode the `feed` value then); the app sets `channel` on it and keeps the other parameters.
 
 ### Code Quality
 
@@ -138,7 +136,7 @@ All slides are 1920x1080 pixels. Each slide has a `duration` (in milliseconds) t
 
 ## Ticker
 
-A ticker bar at the bottom displays rotating messages. Messages support HTML and can include a label prefix (text before a colon is displayed in bold).
+A ticker bar at the bottom displays rotating messages. Messages support HTML. The ZuidWest theme shows text before a colon as a bold label.
 
 ## Auto-Refresh
 
@@ -150,7 +148,7 @@ A meta-refresh reloads the page daily at 3 AM to prevent cache issues.
 
 ## Schema
 
-See [`src/types.ts`](src/types.ts) for the Zod schemas defining all slide types and ticker items, and [`src/types.examples.ts`](src/types.examples.ts) for example data.
+See [`src/types.ts`](src/types.ts) for the Zod schemas defining all slide types and ticker items, and [`src/types.examples.test.ts`](src/types.examples.test.ts) for example data.
 
 ## Previews
 

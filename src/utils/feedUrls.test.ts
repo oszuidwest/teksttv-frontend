@@ -1,9 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import {
-  createChannelFeedUrl,
-  createSplitFeedEndpointUrl,
-  formatFeedUrlForDisplay,
-} from './feedUrls'
+import { createChannelFeedUrl, formatFeedUrlForDisplay } from './feedUrls'
 
 const locationHref = 'https://playout.example/zuidwest-1/?nav'
 
@@ -15,70 +11,20 @@ describe('feed URL helpers', () => {
       locationHref,
     )
 
-    expect(url.searchParams.get('channel')).toBe('tv1&admin=1')
-    expect(url.searchParams.has('admin')).toBe(false)
     expect(url.toString()).toBe(
       'https://example.com/wp-json/teksttv/v1/slides?channel=tv1%26admin%3D1',
     )
   })
 
-  test('preserves existing feed query parameters when adding a channel', () => {
+  test('resolves relative feed URLs and replaces only the channel', () => {
     const url = createChannelFeedUrl(
-      'https://example.com/wp-json/teksttv/v1/slides?site=5',
+      '/wp-json/teksttv/v1/slides?site=5&channel=tv1',
       'intern',
       locationHref,
     )
 
-    expect(url.searchParams.get('site')).toBe('5')
-    expect(url.searchParams.get('channel')).toBe('intern')
     expect(url.toString()).toBe(
-      'https://example.com/wp-json/teksttv/v1/slides?site=5&channel=intern',
-    )
-  })
-
-  test('appends split endpoints before an existing query string', () => {
-    const url = createSplitFeedEndpointUrl(
-      'https://cms.example/wp-json/zw/v1?site=5',
-      'teksttv-slides',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe(
-      'https://cms.example/wp-json/zw/v1/teksttv-slides?site=5',
-    )
-  })
-
-  test('normalizes trailing slashes in split endpoint URLs', () => {
-    const url = createSplitFeedEndpointUrl(
-      'https://cms.example/wp-json/zw/v1/',
-      'teksttv-ticker',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe(
-      'https://cms.example/wp-json/zw/v1/teksttv-ticker',
-    )
-  })
-
-  test('appends split endpoints to host-only bases', () => {
-    const url = createSplitFeedEndpointUrl(
-      'https://cms.example',
-      'teksttv-slides',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe('https://cms.example/teksttv-slides')
-  })
-
-  test('resolves relative feed URLs against the current page', () => {
-    const url = createChannelFeedUrl(
-      '/wp-json/zw/v1/teksttv',
-      'tv1',
-      locationHref,
-    )
-
-    expect(url.toString()).toBe(
-      'https://playout.example/wp-json/zw/v1/teksttv?channel=tv1',
+      'https://playout.example/wp-json/teksttv/v1/slides?site=5&channel=intern',
     )
   })
 
