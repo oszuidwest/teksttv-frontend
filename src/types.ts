@@ -135,6 +135,4 @@ export type TickerItem = z.infer<typeof TickerItemSchema>
 
 /** Image-like slide variants accepted by full-screen renderers. */
 export type FullScreenSlideData =
-  | ImageSlideData
-  | CommercialSlideData
-  | CommercialTransitionSlideData
+  ImageSlideData | CommercialSlideData | CommercialTransitionSlideData
