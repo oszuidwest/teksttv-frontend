@@ -41,9 +41,9 @@ export const WeatherDaySchema = z.object({
   day_short: z.string().describe('Short day name (ma, di, etc.)'),
   temp_min: z.number().describe('Minimum temperature in °C'),
   temp_max: z.number().describe('Maximum temperature in °C'),
-  weather_id: z.number().describe('OpenWeatherMap weather condition ID'),
+  weather_id: z.number().describe('Weather code of the forecast provider'),
   description: z.string().describe('Weather description'),
-  icon: z.string().describe('OpenWeatherMap icon code'),
+  icon: z.string().describe('Name of an icon in public/icons/weather'),
   wind_direction: z
     .enum([
       'N',
@@ -77,6 +77,9 @@ export const WeatherSlideDataSchema = BaseSlideSchema.extend({
   title: z.string(),
   location: z.string(),
   days: z.array(WeatherDaySchema),
+  climate: WeatherDaySchema.pick({ temp_min: true, temp_max: true })
+    .optional()
+    .describe('Average temperatures for the time of year'),
 })
 
 export const CommercialSlideDataSchema = BaseSlideSchema.extend({

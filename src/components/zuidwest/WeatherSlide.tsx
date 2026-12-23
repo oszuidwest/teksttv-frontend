@@ -17,13 +17,6 @@ export function WeatherSlide({
   const days = content.days.slice(0, 5)
   if (days.length === 0) return null
 
-  const avgMax = Math.round(
-    days.reduce((sum, d) => sum + d.temp_max, 0) / days.length,
-  )
-  const avgMin = Math.round(
-    days.reduce((sum, d) => sum + d.temp_min, 0) / days.length,
-  )
-
   // Keep column widths aligned between day and klimaatgemiddelde rows.
   const colDay = 'w-[264px]'
   const colIcon = 'w-[120px]'
@@ -51,14 +44,10 @@ export function WeatherSlide({
       </div>
 
       <div className="mx-[56px] mt-[4px] mb-[40px] flex flex-1 flex-col overflow-hidden">
-        {days.map((day, i) => (
+        {days.map((day) => (
           <div
             key={day.date}
-            className="box-content flex h-[94px] items-stretch text-[36px]"
-            style={{
-              borderTop: i === 0 ? '2px solid white' : 'none',
-              borderBottom: '2px solid white',
-            }}
+            className="box-content flex h-[94px] items-stretch border-b-2 border-white text-[36px] first:border-t-2"
           >
             <div
               className={`${colDay} flex items-center text-[42px] font-bold text-[#1d1d1b]`}
@@ -107,33 +96,33 @@ export function WeatherSlide({
           </div>
         ))}
 
-        <div className="flex flex-1 items-stretch">
-          {/* Average maximum spans the day, icon/gap, and maximum columns. */}
-          <div
-            className="flex items-center"
-            style={{
-              ...tempStyle(avgMax),
-              width: `calc(264px + 120px + 40px + 136px)`,
-            }}
-          >
-            <span className="pl-[24px] text-[35px] font-[600]">
-              klimaatgemiddelde
-            </span>
+        {content.climate && (
+          <div className="flex flex-1 items-stretch">
+            {/* Normal maximum spans the day, icon/gap, and maximum columns. */}
             <div
-              className={`${colMax} ml-auto flex items-center justify-center text-[44px] font-[800]`}
+              className="flex w-[calc(264px+120px+40px+136px)] items-center"
+              style={tempStyle(content.climate.temp_max)}
             >
-              {avgMax}°
+              <span className="pl-[24px] text-[35px] font-[600]">
+                klimaatgemiddelde
+              </span>
+              <div
+                className={`${colMax} ml-auto text-center text-[44px] font-[800]`}
+              >
+                {content.climate.temp_max}°
+              </div>
             </div>
-          </div>
 
-          <div className="flex flex-1 items-center" style={tempStyle(avgMin)}>
             <div
-              className={`${colMin} flex items-center justify-center text-[44px]`}
+              className="flex flex-1 items-center"
+              style={tempStyle(content.climate.temp_min)}
             >
-              {avgMin}°
+              <div className={`${colMin} text-center text-[44px]`}>
+                {content.climate.temp_min}°
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </SlideShell>
   )

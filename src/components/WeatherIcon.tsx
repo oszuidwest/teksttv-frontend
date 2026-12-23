@@ -1,5 +1,5 @@
 /**
- * Renders a local OpenWeatherMap icon and falls back once from day/night
+ * Renders a local weather icon and falls back once from day/night
  * variants to the generic SVG.
  */
 export function WeatherIcon({
