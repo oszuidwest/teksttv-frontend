@@ -87,6 +87,7 @@ const weatherSlide = {
       wind_beaufort: 4,
     },
   ],
+  climate: { temp_min: 8, temp_max: 18 },
 } satisfies WeatherSlideData
 
 const commercialSlide = {
