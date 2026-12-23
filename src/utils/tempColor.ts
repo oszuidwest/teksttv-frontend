@@ -1,37 +1,32 @@
-export type RGB = [number, number, number]
-export type ColorStop = [number, RGB]
+type RGB = [number, number, number]
 
-const tempScale: ColorStop[] = [
-  [-10, [123, 104, 174]],
-  [-5, [123, 104, 174]],
-  [0, [91, 155, 213]],
-  [5, [126, 200, 200]],
-  [10, [140, 198, 63]],
-  [15, [196, 216, 46]],
-  [20, [245, 210, 59]],
-  [25, [240, 149, 59]],
-  [30, [226, 75, 59]],
-  [35, [160, 32, 32]],
+/**
+ * BBC Weather temperature bands, by lowest temperature in °C.
+ * @see https://www.bbc.com/weather/features/66293839
+ */
+const tempBands: [number, RGB][] = [
+  [41, [154, 27, 30]],
+  [36, [194, 32, 38]],
+  [30, [238, 42, 42]],
+  [25, [237, 80, 57]],
+  [21, [242, 106, 48]],
+  [19, [246, 138, 31]],
+  [17, [250, 163, 26]],
+  [15, [252, 182, 20]],
+  [13, [252, 202, 13]],
+  [11, [252, 221, 5]],
+  [9, [208, 217, 62]],
+  [7, [174, 210, 82]],
+  [5, [158, 207, 128]],
+  [3, [169, 214, 174]],
+  [1, [174, 221, 216]],
+  [-2, [78, 192, 238]],
+  [-5, [62, 163, 218]],
+  [-10, [55, 137, 199]],
+  [-15, [23, 116, 183]],
+  [-21, [20, 98, 170]],
 ]
-
-/** Piecewise-linear interpolation over an ascending temperature color scale. */
-export function interpolateStops(scale: ColorStop[], temp: number): RGB {
-  if (temp <= scale[0][0]) return scale[0][1]
-  if (temp >= scale[scale.length - 1][0]) return scale[scale.length - 1][1]
-  for (let i = 0; i < scale.length - 1; i++) {
-    const [t0, c0] = scale[i]
-    const [t1, c1] = scale[i + 1]
-    if (temp >= t0 && temp <= t1) {
-      const t = (temp - t0) / (t1 - t0)
-      return [
-        c0[0] + (c1[0] - c0[0]) * t,
-        c0[1] + (c1[1] - c0[1]) * t,
-        c0[2] + (c1[2] - c0[2]) * t,
-      ]
-    }
-  }
-  return scale[0][1]
-}
+const coldest: RGB = [30, 70, 154]
 
 function luminance(r: number, g: number, b: number) {
   const [rs, gs, bs] = [r, g, b].map((v) => {
@@ -42,9 +37,9 @@ function luminance(r: number, g: number, b: number) {
 }
 
 export function tempStyle(temp: number) {
-  const [r, g, b] = interpolateStops(tempScale, temp)
+  const [r, g, b] = tempBands.find(([min]) => temp >= min)?.[1] ?? coldest
   return {
-    backgroundColor: `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`,
-    color: luminance(r, g, b) > 0.4 ? '#1d1d1b' : '#ffffff',
+    backgroundColor: `rgb(${r},${g},${b})`,
+    color: luminance(r, g, b) > 0.21 ? '#1d1d1b' : '#ffffff',
   }
 }
