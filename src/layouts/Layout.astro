@@ -3,16 +3,21 @@ import '../index.css'
 
 interface Props {
   title?: string
+  viewport?: string
 }
 
-const { title = 'TekstTV' } = Astro.props
+const {
+  title = 'TekstTV',
+  // Fits the stage width on phones: Safari and Chrome stop at 0.25 by default.
+  viewport = 'width=1920, minimum-scale=0.1',
+} = Astro.props
 ---
 
 <!doctype html>
 <html lang="nl" class="h-full">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content={viewport} />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <title>{title}</title>
     <script is:inline>
