@@ -120,9 +120,6 @@ export function WeatherSlide({
               <div className={`${colMin} text-center text-[44px]`}>
                 {content.climate.temp_min}°
               </div>
-              <span className="pl-[35px] text-[24px] font-[600]">
-                bron: KNMI
-              </span>
             </div>
           </div>
         )}
