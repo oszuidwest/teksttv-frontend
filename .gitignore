@@ -30,3 +30,6 @@ dist-ssr
 *.md
 !README.md
 !CLAUDE.md
+
+# Wrangler
+.wrangler
