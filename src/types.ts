@@ -79,7 +79,7 @@ export const WeatherSlideDataSchema = BaseSlideSchema.extend({
   days: z.array(WeatherDaySchema),
   climate: WeatherDaySchema.pick({ temp_min: true, temp_max: true })
     .optional()
-    .describe('Average temperatures for the time of year'),
+    .describe('KNMI 1991-2020 average temperatures for the time of year'),
 })
 
 export const CommercialSlideDataSchema = BaseSlideSchema.extend({

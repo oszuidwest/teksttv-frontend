@@ -44,14 +44,10 @@ export function WeatherSlide({
       </div>
 
       <div className="mx-[56px] mt-[4px] mb-[40px] flex flex-1 flex-col overflow-hidden">
-        {days.map((day, i) => (
+        {days.map((day) => (
           <div
             key={day.date}
-            className="box-content flex h-[94px] items-stretch text-[36px]"
-            style={{
-              borderTop: i === 0 ? '2px solid white' : 'none',
-              borderBottom: '2px solid white',
-            }}
+            className="box-content flex h-[94px] items-stretch border-b-2 border-white text-[36px] first:border-t-2"
           >
             <div
               className={`${colDay} flex items-center text-[42px] font-bold text-[#1d1d1b]`}
@@ -104,17 +100,14 @@ export function WeatherSlide({
           <div className="flex flex-1 items-stretch">
             {/* Normal maximum spans the day, icon/gap, and maximum columns. */}
             <div
-              className="flex items-center"
-              style={{
-                ...tempStyle(content.climate.temp_max),
-                width: `calc(264px + 120px + 40px + 136px)`,
-              }}
+              className="flex w-[calc(264px+120px+40px+136px)] items-center"
+              style={tempStyle(content.climate.temp_max)}
             >
               <span className="pl-[24px] text-[35px] font-[600]">
                 klimaatgemiddelde
               </span>
               <div
-                className={`${colMax} ml-auto flex items-center justify-center text-[44px] font-[800]`}
+                className={`${colMax} ml-auto text-center text-[44px] font-[800]`}
               >
                 {content.climate.temp_max}°
               </div>
@@ -124,9 +117,7 @@ export function WeatherSlide({
               className="flex flex-1 items-center"
               style={tempStyle(content.climate.temp_min)}
             >
-              <div
-                className={`${colMin} flex items-center justify-center text-[44px]`}
-              >
+              <div className={`${colMin} text-center text-[44px]`}>
                 {content.climate.temp_min}°
               </div>
               <span className="pl-[35px] text-[24px] font-[600]">

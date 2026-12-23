@@ -117,6 +117,7 @@ All slides are 1920x1080 pixels. Each slide has a `duration` (in milliseconds) t
 - **Type**: `weather`
 - Shows a multi-day weather forecast with temperature color coding.
 - Displays location, date, temperature range, wind info, and weather icons.
+- Supports an optional `climate` field with the KNMI average temperatures for the time of year; only **ZuidWest** shows it.
 
 ### Commercial Slides
 
