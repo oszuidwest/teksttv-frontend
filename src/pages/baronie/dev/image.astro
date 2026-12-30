@@ -2,7 +2,6 @@
 import Layout from '../../../layouts/Layout.astro'
 import { Frame } from '../../../components/zuidwest/Frame'
 import { ImageSlide } from '../../../components/zuidwest/ImageSlide'
-import { Ticker } from '../../../components/zuidwest/Ticker'
 ---
 
 <Layout title="Dev - ZuidWest Image">
@@ -14,19 +13,12 @@ import { Ticker } from '../../../components/zuidwest/Ticker'
         content={{
           type: 'image',
           duration: 10000,
-          url: 'https://picsum.photos/1920/1080',
+          url: '/baronie/dev/sample-photo.jpg',
           caption:
-            'Stadsbeiaardier Paul Maassen mag ook in de toekomst de toren beklimmen om het carillon te bespelen',
-          attribution: 'BredaNu',
+            'Met de mobiele werkplek kunnen boswachters zowel administratieve als fysieke werkzaamheden in het bos verrichten',
+          attribution: 'Naam Fotograaf',
         }}
-      >
-        <Ticker
-          client:only="react"
-          theme="baronie"
-          items={[{ message: 'Morgen op TV: Tijd voor Senioren - Zundert' }]}
-          currentIndex={0}
-        />
-      </ImageSlide>
+      />
     </Frame>
   </div>
 </Layout>
