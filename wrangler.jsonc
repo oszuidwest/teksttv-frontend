@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "teksttv",
+  "compatibility_date": "2026-11-29",
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist"
+  }
+}
