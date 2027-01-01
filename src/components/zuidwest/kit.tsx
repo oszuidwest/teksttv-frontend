@@ -27,6 +27,4 @@ export const zuidwestKits: Record<ThemeName, SlideKit> = {
   baronie: makeKit('baronie'),
   heerlijkheid: makeKit('heerlijkheid'),
   markiezaat: makeKit('markiezaat'),
-  tv1: makeKit('tv1'),
-  tv2: makeKit('tv2'),
 }
