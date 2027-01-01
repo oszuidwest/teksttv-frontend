@@ -34,7 +34,7 @@ export const themes = {
     accentDeep: '#0033cc',
     clockIcon: '#0064d7',
     dateBg: 'transparent',
-    tickerArrow: '#009fe3',
+    tickerArrow: '#0064d7',
     tickerBg: '#bfe7f8',
     surface: '#e9e9e9',
   },
